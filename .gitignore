@@ -9,12 +9,14 @@ vendor/
 *.out
 /bin/
 /pkg/
+forensic_chain
 
 # Hyperledger Fabric
 fabric-samples/
 config/
 crypto-config/
 channel-artifacts/
+*.tar.gz
 
 # IDE
 .vscode/
@@ -29,3 +31,10 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
