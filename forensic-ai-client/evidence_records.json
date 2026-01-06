@@ -1,0 +1,87 @@
+[
+  {
+    "evidenceID": "EV_AI_1767723049_0",
+    "caseID": "CASE_AUTO_KDD",
+    "description": "Phat hien tan cong mang (Tu dong)",
+    "aiModel": "RandomForest",
+    "prediction": "Attack",
+    "confidence": "1.00",
+    "rawDataHash": "3ee5991c8e0b0c92be9e7f0565c1043c0870be87e90c65640f79aacebdbefbed",
+    "timestamp": "2026-01-07 01:10:49",
+    "raw_data_sample": {
+      "duration": 0.0,
+      "protocol_type": 1,
+      "service": 24,
+      "src_bytes": 0.0,
+      "dst_bytes": 0.0
+    }
+  },
+  {
+    "evidenceID": "EV_AI_1767723049_1",
+    "caseID": "CASE_AUTO_KDD",
+    "description": "Phat hien tan cong mang (Tu dong)",
+    "aiModel": "RandomForest",
+    "prediction": "Attack",
+    "confidence": "1.00",
+    "rawDataHash": "4c136e3f25d42e7fab0c644adefce43e3c89bf8bd1d990216d972b94894c5dc2",
+    "timestamp": "2026-01-07 01:10:49",
+    "raw_data_sample": {
+      "duration": 0.0,
+      "protocol_type": 1,
+      "service": 47,
+      "src_bytes": 0.0,
+      "dst_bytes": 0.0
+    }
+  },
+  {
+    "evidenceID": "EV_AI_1767723049_2",
+    "caseID": "CASE_AUTO_KDD",
+    "description": "Phat hien tan cong mang (Tu dong)",
+    "aiModel": "RandomForest",
+    "prediction": "Attack",
+    "confidence": "1.00",
+    "rawDataHash": "60f0ce471995fd0684cd28ce0f864088fc4095e5c4bedece0ea37feeb3239bd4",
+    "timestamp": "2026-01-07 01:10:49",
+    "raw_data_sample": {
+      "duration": 0.0,
+      "protocol_type": 1,
+      "service": 49,
+      "src_bytes": 0.0,
+      "dst_bytes": 0.0
+    }
+  },
+  {
+    "evidenceID": "EV_AI_1767723049_3",
+    "caseID": "CASE_AUTO_KDD",
+    "description": "Phat hien tan cong mang (Tu dong)",
+    "aiModel": "RandomForest",
+    "prediction": "Attack",
+    "confidence": "1.00",
+    "rawDataHash": "b2cf8c001bc7c41aa9c4b54dee3fa42401ad887e25e0d3fd8387b188ecbd36f1",
+    "timestamp": "2026-01-07 01:10:49",
+    "raw_data_sample": {
+      "duration": 0.0,
+      "protocol_type": 1,
+      "service": 49,
+      "src_bytes": 0.0,
+      "dst_bytes": 0.0
+    }
+  },
+  {
+    "evidenceID": "EV_AI_1767723049_4",
+    "caseID": "CASE_AUTO_KDD",
+    "description": "Phat hien tan cong mang (Tu dong)",
+    "aiModel": "RandomForest",
+    "prediction": "Attack",
+    "confidence": "1.00",
+    "rawDataHash": "396f3846b0f2f2a04e1358a8fbd9d2e59a161602aa3de0413af5a4c40af78a39",
+    "timestamp": "2026-01-07 01:10:49",
+    "raw_data_sample": {
+      "duration": 0.0,
+      "protocol_type": 1,
+      "service": 49,
+      "src_bytes": 0.0,
+      "dst_bytes": 0.0
+    }
+  }
+]

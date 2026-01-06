@@ -14,20 +14,27 @@ type SmartContract struct {
 }
 
 // Evidence data structure based on the Paper [cite: 330]
-// Struct Evidence contains: ID, Creator, Owner, Description, CaseID, TransferChain, TransferTime
+// Updated to include AI/ML Detection Results
 type Evidence struct {
 	EvidenceID    string   `json:"evidenceID"`    // Hash(Digital Evidence + Nonce)
 	CaseID        string   `json:"caseID"`        // Unique Case ID
 	Description   string   `json:"description"`   // Description of the evidence
 	Creator       string   `json:"creator"`       // Identity of the creator (MSP ID)
 	Owner         string   `json:"owner"`         // Identity of the current owner
+	
+	// AI/ML Fields (New)
+	AIModel       string   `json:"aiModel"`       // Algorithm used (e.g., "RandomForest", "CNN-1D")
+	Prediction    string   `json:"prediction"`    // Result (e.g., "Normal", "DDoS Attack")
+	Confidence    string   `json:"confidence"`    // Accuracy confidence (e.g., "98.5%")
+	RawDataHash   string   `json:"rawDataHash"`   // Hash of the original csv row (integrity check)
+	
 	TransferChain []string `json:"transferChain"` // Array of previous owners addresses [cite: 338]
 	TransferTime  []string `json:"transferTime"`  // Array of transfer timestamps [cite: 338]
 }
 
 // Algorithm 1: Evidence Creation [cite: 360, 361]
-// Input: Evidence ID, Description, CaseID
-func (s *SmartContract) CreateEvidence(ctx contractapi.TransactionContextInterface, evidenceID string, caseID string, description string) error {
+// Updated Input: Added aiModel, prediction, confidence, rawDataHash
+func (s *SmartContract) CreateEvidence(ctx contractapi.TransactionContextInterface, evidenceID string, caseID string, description string, aiModel string, prediction string, confidence string, rawDataHash string) error {
 	
 	// 1. Check if evidence exists (to ensure integrity) [cite: 347]
 	exists, err := s.EvidenceExists(ctx, evidenceID)
@@ -39,7 +46,6 @@ func (s *SmartContract) CreateEvidence(ctx contractapi.TransactionContextInterfa
 	}
 
 	// 2. Get the identity of the submitter (Creator)
-	// In Fabric, we use the Client Identity (MSP ID) instead of just "address"
 	clientMSPID, err := ctx.GetClientIdentity().GetMSPID()
 	if err != nil {
 		return fmt.Errorf("failed to get client identity: %v", err)
@@ -59,6 +65,13 @@ func (s *SmartContract) CreateEvidence(ctx contractapi.TransactionContextInterfa
 		Description:   description,
 		Creator:       clientMSPID,
 		Owner:         clientMSPID, // Creator is the first owner
+		
+		// Map new AI fields
+		AIModel:       aiModel,
+		Prediction:    prediction,
+		Confidence:    confidence,
+		RawDataHash:   rawDataHash,
+
 		TransferChain: []string{clientMSPID},
 		TransferTime:  []string{timeString},
 	}
@@ -92,7 +105,6 @@ func (s *SmartContract) TransferEvidence(ctx contractapi.TransactionContextInter
 	}
 
 	// 2. Check if the caller is the CURRENT OWNER [cite: 349]
-	// "if evidence exists && owner then..."
 	caller, err := ctx.GetClientIdentity().GetMSPID()
 	if err != nil {
 		return fmt.Errorf("failed to get client identity: %v", err)
@@ -138,7 +150,6 @@ func (s *SmartContract) DeleteEvidence(ctx contractapi.TransactionContextInterfa
 	}
 
 	// 2. Check if Caller is the CREATOR [cite: 352, 367]
-	// "if evidence exists && creator then..."
 	caller, err := ctx.GetClientIdentity().GetMSPID()
 	if err != nil {
 		return fmt.Errorf("failed to get client identity: %v", err)
@@ -182,7 +193,7 @@ func (s *SmartContract) EvidenceExists(ctx contractapi.TransactionContextInterfa
 	return evidenceJSON != nil, nil
 }
 
-// Helper Function: Get All Evidence (Not in paper but crucial for Demo)
+// Helper Function: Get All Evidence
 func (s *SmartContract) GetAllEvidence(ctx contractapi.TransactionContextInterface) ([]*Evidence, error) {
 	resultsIterator, err := ctx.GetStub().GetStateByRange("", "")
 	if err != nil {

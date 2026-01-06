@@ -38,3 +38,19 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 package-lock.json
+
+# Python
+__pycache__/
+*.py[cod]
+venv_ai/
+*.csv
+# Giữ lại file code, nhưng có thể bỏ dataset nếu quá nặng (KDDTrain+.txt < 100MB nên cứ để cũng được)
+
+# Fabric Binaries (Quan trọng: Bỏ cái của Mac đi)
+fabric-samples/bin/
+fabric-samples/config/
+fabric-samples/builders/
+
+# IDE
+.vscode/
+.DS_Store

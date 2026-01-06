@@ -4,8 +4,8 @@ const { Contract } = require('fabric-contract-api');
 
 class ForensicChain extends Contract {
 
-    // Algorithm 1: Evidence Creation
-    async CreateEvidence(ctx, evidenceID, caseID, description) {
+    // Algorithm 1: Evidence Creation (Updated with AI parameters)
+    async CreateEvidence(ctx, evidenceID, caseID, description, aiModel, prediction, confidence, rawDataHash) {
         // 1. Check existence
         const exists = await this.EvidenceExists(ctx, evidenceID);
         if (exists) {
@@ -19,11 +19,15 @@ class ForensicChain extends Contract {
         const txTimestamp = ctx.stub.getTxTimestamp();
         const timeString = new Date(txTimestamp.seconds.low * 1000).toISOString();
 
-        // 4. Create Object
+        // 4. Create Object with AI metadata
         const evidence = {
             evidenceID: evidenceID,
             caseID: caseID,
             description: description,
+            aiModel: aiModel || '',
+            prediction: prediction || '',
+            confidence: confidence || '',
+            rawDataHash: rawDataHash || '',
             creator: clientMSPID,
             owner: clientMSPID,
             transferChain: [clientMSPID],

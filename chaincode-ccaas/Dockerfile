@@ -13,4 +13,4 @@ WORKDIR /root/
 COPY --from=builder /app/forensic_chain .
 
 EXPOSE 9999
-CMD ["./forensic_chain", "-peer.address=0.0.0.0:9999"]
+CMD ["./forensic_chain"]

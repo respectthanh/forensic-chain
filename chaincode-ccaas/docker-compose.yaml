@@ -12,6 +12,6 @@ services:
       - fabric_test
     environment:
       - CHAINCODE_SERVER_ADDRESS=0.0.0.0:9999
-      - CHAINCODE_ID=forensic_1.0:${CHAINCODE_ID}
+      - CORE_CHAINCODE_ID_NAME=forensic_1.0:${CHAINCODE_ID}  
     ports:
       - "9999:9999"
